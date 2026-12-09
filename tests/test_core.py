@@ -1,6 +1,9 @@
 from fastapi.testclient import TestClient
+
 from neuroforge.api import app
 from neuroforge.fusion import ConfidenceWeightedFusion
+
+
 def test_fusion():
     o=ConfidenceWeightedFusion().fuse([("a",.9,.9),("b",.1,.1)])
     assert o.probability>.7 and o.weights["a"]>o.weights["b"]

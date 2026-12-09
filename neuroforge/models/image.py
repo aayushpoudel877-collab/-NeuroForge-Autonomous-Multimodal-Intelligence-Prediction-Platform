@@ -1,5 +1,9 @@
-import io,numpy as np
+import io
+
+import numpy as np
 from PIL import Image
+
+
 class ImageEncoder:
     def predict(self,image_bytes):
         a=np.asarray(Image.open(io.BytesIO(image_bytes)).convert("RGB").resize((64,64)),dtype=np.float32)/255

@@ -1,5 +1,7 @@
 from __future__ import annotations
+
 import numpy as np
+
 
 class TemperatureScaler:
     """Temperature scaling for binary probabilities or logits."""

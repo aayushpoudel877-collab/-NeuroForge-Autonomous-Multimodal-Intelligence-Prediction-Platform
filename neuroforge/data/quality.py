@@ -1,6 +1,9 @@
 from __future__ import annotations
+
 from collections import Counter
+
 from .manifest import DatasetManifest
+
 
 def profile_manifest(manifest:DatasetManifest):
     labels=Counter(r.label for r in manifest.records)

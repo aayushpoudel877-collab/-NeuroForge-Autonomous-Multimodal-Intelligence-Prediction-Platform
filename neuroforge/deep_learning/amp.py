@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+
 def autocast_context(enabled=True,device_type="cuda"):
     import torch
     if not enabled or device_type=="cpu":

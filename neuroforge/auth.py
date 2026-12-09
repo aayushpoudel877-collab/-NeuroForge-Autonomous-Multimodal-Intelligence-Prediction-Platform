@@ -1,7 +1,11 @@
 from __future__ import annotations
+
 import os
-from fastapi import Header,HTTPException
+
+from fastapi import Header, HTTPException
+
 from .security import verify_api_key
+
 
 def require_api_key(x_api_key: str|None=Header(default=None,alias="X-API-Key")):
     required=os.getenv("NEUROFORGE_REQUIRE_API_KEY","false").lower()=="true"

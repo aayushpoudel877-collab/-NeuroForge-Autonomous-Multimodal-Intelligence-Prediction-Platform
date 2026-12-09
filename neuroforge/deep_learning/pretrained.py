@@ -1,6 +1,7 @@
 from __future__ import annotations
-import torch
+
 from torch import nn
+
 
 class HuggingFaceTextEncoder(nn.Module):
     def __init__(self,model_name="distilbert-base-uncased",output_dim=128,freeze_backbone=True):
@@ -27,7 +28,7 @@ class TorchvisionVisionEncoder(nn.Module):
     def __init__(self,model_name="resnet50",output_dim=128,pretrained=True,freeze_backbone=True):
         super().__init__()
         try:
-            import torchvision.models as models
+            from torchvision import models
         except ImportError as exc:
             raise ImportError("install the 'advanced' extra to use TorchvisionVisionEncoder") from exc
         self.backbone=models.get_model(model_name,weights="DEFAULT" if pretrained else None)

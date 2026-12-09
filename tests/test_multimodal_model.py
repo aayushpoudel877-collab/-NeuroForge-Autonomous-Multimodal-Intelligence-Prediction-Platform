@@ -1,6 +1,8 @@
 import pytest
+
 torch=pytest.importorskip("torch")
 from neuroforge.deep_learning import NeuroForgeMultimodalModel
+
 
 def test_unified_multimodal_forward():
     model=NeuroForgeMultimodalModel(embedding_dim=32)

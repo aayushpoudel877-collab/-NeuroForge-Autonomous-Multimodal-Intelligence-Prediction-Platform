@@ -1,5 +1,12 @@
 import numpy as np
-from neuroforge.data.preprocessors import tokenize_text,prepare_image,prepare_audio,prepare_series
+
+from neuroforge.data.preprocessors import (
+    prepare_audio,
+    prepare_image,
+    prepare_series,
+    tokenize_text,
+)
+
 
 def test_preprocessors_contract():
     assert tokenize_text("hello").shape==(128,)

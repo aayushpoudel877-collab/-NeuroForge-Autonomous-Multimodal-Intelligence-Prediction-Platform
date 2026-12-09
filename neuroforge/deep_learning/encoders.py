@@ -1,6 +1,8 @@
 from __future__ import annotations
+
 import torch
 from torch import nn
+
 
 class MLPEncoder(nn.Module):
     """Small configurable encoder used for modality feature vectors."""

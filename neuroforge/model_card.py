@@ -1,6 +1,8 @@
 from __future__ import annotations
-from pathlib import Path
+
 import json
+from pathlib import Path
+
 
 def build_model_card(model_name,task,metrics,modalities,limitations=None):
     return {"model_name":model_name,"task":task,"modalities":list(modalities),

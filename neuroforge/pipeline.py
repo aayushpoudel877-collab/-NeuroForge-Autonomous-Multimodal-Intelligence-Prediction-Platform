@@ -1,12 +1,16 @@
-import time,base64
-from .fusion import ConfidenceWeightedFusion
-from .models.text import TextEncoder
-from .models.image import ImageEncoder
-from .models.audio import AudioEncoder
-from .models.timeseries import TimeSeriesEncoder
-from .explainability import ExplanationEngine
-from .schemas import PredictionRequest,PredictionResponse,ModalityResult
+import base64
+import time
+
 from .data.validation import validate_request
+from .explainability import ExplanationEngine
+from .fusion import ConfidenceWeightedFusion
+from .models.audio import AudioEncoder
+from .models.image import ImageEncoder
+from .models.text import TextEncoder
+from .models.timeseries import TimeSeriesEncoder
+from .schemas import ModalityResult, PredictionResponse
+
+
 class NeuroForgePipeline:
     def __init__(self):
         self.text,self.image,self.audio,self.series=TextEncoder(),ImageEncoder(),AudioEncoder(),TimeSeriesEncoder()

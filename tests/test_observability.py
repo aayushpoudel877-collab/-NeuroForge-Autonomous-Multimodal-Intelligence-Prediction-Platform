@@ -1,5 +1,6 @@
-from neuroforge.observability import InferenceTrace,TraceStore,new_request_id
-from neuroforge.alerts import AlertStore,threshold_alert
+from neuroforge.alerts import AlertStore, threshold_alert
+from neuroforge.observability import InferenceTrace, TraceStore, new_request_id
+
 
 def test_trace_store(tmp_path):
     store=TraceStore(tmp_path/"traces.jsonl")

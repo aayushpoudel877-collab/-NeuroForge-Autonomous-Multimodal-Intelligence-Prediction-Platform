@@ -1,10 +1,14 @@
 from __future__ import annotations
+
 import random
+
 import numpy as np
 import torch
+from sklearn.metrics import accuracy_score, f1_score, roc_auc_score
 from torch import nn
-from sklearn.metrics import accuracy_score,f1_score,roc_auc_score
+
 from .fusion_net import MultimodalFusionNet
+
 
 class SyntheticMultimodalTrainer:
     """Reproducible trainer for validating the neural architecture without private data."""

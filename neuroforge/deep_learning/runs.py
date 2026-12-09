@@ -1,8 +1,11 @@
 from __future__ import annotations
-from dataclasses import dataclass,asdict
-from datetime import datetime,timezone
+
+import hashlib
+import json
+from dataclasses import asdict, dataclass
+from datetime import UTC, datetime
 from pathlib import Path
-import hashlib,json
+
 
 @dataclass(frozen=True)
 class RunConfig:
@@ -27,11 +30,11 @@ class TrainingRun:
 
     def start(self):
         self.status="running"
-        self.started_at=datetime.now(timezone.utc).isoformat()
+        self.started_at=datetime.now(UTC).isoformat()
     def finish(self,metrics:dict,status="completed"):
         self.metrics=metrics
         self.status=status
-        self.finished_at=datetime.now(timezone.utc).isoformat()
+        self.finished_at=datetime.now(UTC).isoformat()
 
 class RunStore:
     def __init__(self,path="models/runs.jsonl"):

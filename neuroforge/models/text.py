@@ -1,4 +1,7 @@
-import re,numpy as np
+import re
+
+import numpy as np
+
 POS={"good","growth","safe","improve","rising","success","stable","positive"}
 NEG={"bad","risk","failure","falling","unsafe","decline","negative","critical"}
 class TextEncoder:

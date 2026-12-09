@@ -1,4 +1,6 @@
 import numpy as np
+
+
 class TimeSeriesEncoder:
     def predict(self,series):
         x=np.asarray(series,dtype=float);slope=float(np.polyfit(np.arange(len(x)),x,1)[0]);std=float(x.std());z=float((x[-1]-x.mean())/(std+1e-8))

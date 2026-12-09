@@ -1,7 +1,10 @@
 from __future__ import annotations
-from dataclasses import dataclass,asdict
-from datetime import datetime,timezone
-import hashlib,json
+
+import hashlib
+import json
+from dataclasses import dataclass
+from datetime import UTC, datetime
+
 
 @dataclass(frozen=True)
 class DatasetSnapshot:
@@ -16,4 +19,4 @@ def schema_fingerprint(schema:dict)->str:
     return hashlib.sha256(payload).hexdigest()
 
 def snapshot(name,version,row_count,schema):
-    return DatasetSnapshot(name,version,row_count,schema_fingerprint(schema),datetime.now(timezone.utc).isoformat())
+    return DatasetSnapshot(name,version,row_count,schema_fingerprint(schema),datetime.now(UTC).isoformat())

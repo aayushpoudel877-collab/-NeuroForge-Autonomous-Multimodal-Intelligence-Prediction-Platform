@@ -1,5 +1,7 @@
 from __future__ import annotations
+
 import numpy as np
+
 
 def tokenize_text(text: str, max_length: int = 128) -> np.ndarray:
     values=np.frombuffer((text or "").encode("utf-8"),dtype=np.uint8).astype(np.int64)

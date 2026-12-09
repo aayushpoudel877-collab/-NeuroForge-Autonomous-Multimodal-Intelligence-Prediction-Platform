@@ -1,7 +1,11 @@
 from __future__ import annotations
-from dataclasses import dataclass,asdict
+
+import csv
+import json
+import random
+from dataclasses import asdict, dataclass
 from pathlib import Path
-import csv,json,random
+
 
 @dataclass
 class SampleRecord:

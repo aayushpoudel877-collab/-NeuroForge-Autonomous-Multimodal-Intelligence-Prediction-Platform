@@ -1,7 +1,10 @@
 from __future__ import annotations
+
 import torch
 from torch import nn
+
 from .encoders import MLPEncoder
+
 
 class MultimodalFusionNet(nn.Module):
     """Trainable late-fusion network for four modality vectors."""

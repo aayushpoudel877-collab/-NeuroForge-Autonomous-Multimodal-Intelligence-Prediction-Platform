@@ -1,6 +1,9 @@
 from __future__ import annotations
+
 import numpy as np
+
 from .evaluation import evaluate_model
+
 
 def random_mask_batches(batches,drop_probability=.25,seed=42):
     if not 0<=drop_probability<1: raise ValueError("drop_probability must be in [0,1)")

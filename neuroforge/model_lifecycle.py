@@ -1,8 +1,11 @@
 from __future__ import annotations
-from dataclasses import dataclass,asdict
-from datetime import datetime,timezone
+
+import hashlib
+import json
+from dataclasses import asdict, dataclass
+from datetime import UTC, datetime
 from pathlib import Path
-import hashlib,json
+
 
 @dataclass
 class Artifact:
@@ -27,7 +30,7 @@ class ArtifactStore:
         if not source.exists(): raise FileNotFoundError(path)
         target=self.root/f"{name}-{version}{source.suffix}"
         target.write_bytes(source.read_bytes())
-        artifact=Artifact(name,version,str(target),hash_file(target),metrics or {},datetime.now(timezone.utc).isoformat())
+        artifact=Artifact(name,version,str(target),hash_file(target),metrics or {},datetime.now(UTC).isoformat())
         (self.root/f"{name}-{version}.json").write_text(json.dumps(asdict(artifact),indent=2))
         return artifact
     def get(self,name,version):

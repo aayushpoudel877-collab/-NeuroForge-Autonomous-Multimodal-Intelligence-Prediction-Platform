@@ -1,5 +1,7 @@
 from __future__ import annotations
+
 import numpy as np
+
 
 def collate_samples(samples):
     if not samples: raise ValueError("cannot collate an empty batch")

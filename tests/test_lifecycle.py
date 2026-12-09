@@ -1,4 +1,5 @@
-from neuroforge.model_lifecycle import PromotionGate,ArtifactStore,LifecycleHistory
+from neuroforge.model_lifecycle import ArtifactStore, LifecycleHistory, PromotionGate
+
 
 def test_promotion_gate():
     assert PromotionGate(minimum=.8).evaluate({"f1":.81})["approved"]

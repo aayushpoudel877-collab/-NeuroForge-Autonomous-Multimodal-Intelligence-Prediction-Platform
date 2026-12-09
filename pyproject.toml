@@ -10,9 +10,11 @@ dependencies=["fastapi>=0.115","uvicorn[standard]>=0.30","pydantic>=2.8","numpy>
 [project.scripts]
 neuroforge="neuroforge.cli:main"
 [project.optional-dependencies]
-dev=["pytest>=8.3","ruff>=0.6"]
+dev=["pytest>=8.3","ruff>=0.6","httpx>=0.27"]
 ml=["torch>=2.4"]
 advanced=["torch>=2.4","transformers>=4.45","torchvision>=0.19","torchaudio>=2.4"]
+[tool.setuptools.packages.find]
+include=["neuroforge*"]
 [tool.pytest.ini_options]
 pythonpath=["."]
 testpaths=["tests"]

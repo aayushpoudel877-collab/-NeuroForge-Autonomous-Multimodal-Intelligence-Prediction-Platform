@@ -15,3 +15,5 @@ logs/*.jsonl
 models/*.json
 models/artifacts/*
 !models/checkpoints/.gitkeep
+models/*.jsonl
+*.egg-info/

@@ -1,6 +1,9 @@
 from __future__ import annotations
+
 import numpy as np
+
 from ..calibration import TemperatureScaler
+
 
 def fit_temperature(logits, labels, steps=100, learning_rate=.05):
     """Fit a scalar temperature by minimizing binary cross-entropy on logits."""

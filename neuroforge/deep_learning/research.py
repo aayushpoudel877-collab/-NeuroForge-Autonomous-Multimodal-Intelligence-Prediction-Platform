@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
 import json
 import math
+from collections.abc import Callable, Iterable
+from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Callable, Iterable
 
 import numpy as np
 import torch
@@ -93,7 +93,8 @@ def aggregate_seed_metrics(
     return aggregate
 
 
-def select_experiment(results: list[dict], metric: str = "f1", maximize: bool = True) -> dict | None:
+def select_experiment(results: list[dict], metric: str = "validation_f1", maximize: bool = True) -> dict | None:
+    # Select on validation data; choosing by test-set scores would leak the test set.
     valid = [r for r in results if r.get("status") == "completed" and metric in r]
     if not valid:
         return None
@@ -102,7 +103,7 @@ def select_experiment(results: list[dict], metric: str = "f1", maximize: bool = 
 
 def evaluate_from_model(model, batches, device="cpu", ablation=None) -> dict:
     logits, labels = collect_predictions(model, batches, device=device, ablation=ablation)
-    return {"samples": int(len(labels)), **binary_metrics(logits, labels)}
+    return {"samples": len(labels), **binary_metrics(logits, labels)}
 
 
 def modality_ablation_matrix(model, batches, device="cpu") -> dict[str, dict]:
@@ -138,8 +139,8 @@ class ResearchExperimentEngine:
         results = []
         for config in spec.configs():
             try:
-                from .training_session import seed_everything
                 from .calibration_fit import fit_temperature
+                from .training_session import seed_everything
 
                 seed_everything(config.seed)
                 model = self.model_factory()
@@ -163,7 +164,7 @@ class ResearchExperimentEngine:
                     model, self.test_batches, device=self.device
                 )
                 test = {
-                    "samples": int(len(test_labels)),
+                    "samples": len(test_labels),
                     **binary_metrics(test_logits, test_labels),
                 }
 
@@ -191,7 +192,7 @@ class ResearchExperimentEngine:
                         "temperature": float(scaler.temperature),
                     }
                 )
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001 - record any training failure as a failed run
                 results.append(
                     {
                         "status": "failed",

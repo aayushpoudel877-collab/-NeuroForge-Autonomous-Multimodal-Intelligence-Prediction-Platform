@@ -1,5 +1,7 @@
 from __future__ import annotations
+
 import numpy as np
+
 
 def add_gaussian_noise(values,scale=.01,rng=None):
     array=np.asarray(values,dtype=float)

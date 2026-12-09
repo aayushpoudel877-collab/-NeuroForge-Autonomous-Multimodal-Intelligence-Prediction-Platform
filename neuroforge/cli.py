@@ -1,17 +1,27 @@
 from __future__ import annotations
-import argparse,json
+
+import argparse
+import json
+
 import torch
+
+from .data.datasets import ManifestDataset, write_synthetic_dataset
 from .data.manifest import DatasetManifest
-from .data.datasets import ManifestDataset,write_synthetic_dataset
-from .deep_learning.collate import batch_dataset
-from .deep_learning.unified_model import NeuroForgeMultimodalModel
-from .deep_learning.evaluation import evaluate_model,save_evaluation,evaluate_calibrated
 from .deep_learning.benchmark import benchmark_modalities
+from .deep_learning.collate import batch_dataset
+from .deep_learning.evaluation import evaluate_calibrated, evaluate_model, save_evaluation
+from .deep_learning.research import (
+    ExperimentSpec,
+    ResearchExperimentEngine,
+    modality_ablation_matrix,
+    save_research_report,
+)
 from .deep_learning.robustness import robustness_report
-from .deep_learning.research import ExperimentSpec,ResearchExperimentEngine,save_research_report,modality_ablation_matrix
-from .model_card import build_model_card,save_model_card
 from .deep_learning.runs import RunConfig
-from .deep_learning.training_session import train_model,seed_everything
+from .deep_learning.training_session import seed_everything, train_model
+from .deep_learning.unified_model import NeuroForgeMultimodalModel
+from .model_card import build_model_card, save_model_card
+
 
 def main():
     parser=argparse.ArgumentParser(prog="neuroforge")

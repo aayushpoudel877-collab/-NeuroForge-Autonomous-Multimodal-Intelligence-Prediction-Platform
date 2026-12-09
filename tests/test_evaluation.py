@@ -1,8 +1,10 @@
 import numpy as np
 import pytest
+
 torch=pytest.importorskip("torch")
+from neuroforge.deep_learning.evaluation import evaluate_calibrated, evaluate_model
 from neuroforge.deep_learning.unified_model import NeuroForgeMultimodalModel
-from neuroforge.deep_learning.evaluation import evaluate_model,evaluate_calibrated
+
 
 def _batch():
     return {"text":np.zeros((2,128),dtype=np.int64),"image":np.zeros((2,3,64,64),dtype=np.float32),
@@ -24,6 +26,6 @@ def test_calibration_can_use_separate_calibration_data():
     calibration = _batch()
     evaluation = _batch()
     report = evaluate_calibrated(
-        model, evaluation, calibration_batches=[calibration]
+        model, [evaluation], calibration_batches=[calibration]
     )
     assert report["samples"] == 2

@@ -1,6 +1,8 @@
 from __future__ import annotations
+
 import torch
 from torch import nn
+
 
 class TextTransformerEncoder(nn.Module):
     def __init__(self,vocab_size=4096,embedding_dim=128,heads=4,layers=2,max_length=128):

@@ -1,8 +1,16 @@
 from __future__ import annotations
+
 import torch
 from torch import nn
-from .modal_encoders import TextTransformerEncoder,VisionCNNEncoder,AudioCNNEncoder,TemporalTransformerEncoder
+
 from .cross_modal import CrossModalAttention
+from .modal_encoders import (
+    AudioCNNEncoder,
+    TemporalTransformerEncoder,
+    TextTransformerEncoder,
+    VisionCNNEncoder,
+)
+
 
 class NeuroForgeMultimodalModel(nn.Module):
     """Four-modality model with learned embeddings for unavailable modalities."""
