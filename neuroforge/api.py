@@ -1,28 +1,42 @@
 from __future__ import annotations
+
+import logging
 from time import perf_counter
-from fastapi import FastAPI,HTTPException,Header,Response,Depends
-from .pipeline import NeuroForgePipeline
-from .schemas import PredictionRequest,PredictionResponse
-from .api_models import BatchPredictionRequest,ModelInfo,ReadinessResponse
-from .monitoring import PredictionMonitor
-from .health import ServiceHealth
+
+from fastapi import Depends, FastAPI, Header, HTTPException, Response
+from fastapi.responses import RedirectResponse
+
+from .alerts import AlertStore, threshold_alert
 from .api_metrics import ApiMetrics
-from .registry import JsonModelRegistry
-from .observability import InferenceTrace,TraceStore,new_request_id,utc_now
-from .alerts import AlertStore,threshold_alert
+from .api_models import BatchPredictionRequest, ModelInfo, ReadinessResponse
 from .auth import require_api_key
 from .dashboard import dashboard
+from .health import ServiceHealth
+from .monitoring import PredictionMonitor
+from .observability import InferenceTrace, TraceStore, new_request_id, utc_now
+from .pipeline import NeuroForgePipeline
+from .registry import JsonModelRegistry
+from .schemas import PredictionRequest, PredictionResponse
 
 app=FastAPI(title="NeuroForge API",version="0.3.0")
 pipeline=NeuroForgePipeline()
 monitor=PredictionMonitor()
 health_state=ServiceHealth()
+log=logging.getLogger(__name__)
 metrics=ApiMetrics()
 registry=JsonModelRegistry()
 traces=TraceStore()
 alerts=AlertStore()
 
-@app.get("/dashboard",include_in_schema=False)\ndef dashboard_page():\n    return dashboard()\n\n@app.get("/health")
+@app.get("/",include_in_schema=False)
+def root():
+    return RedirectResponse("/dashboard")
+
+@app.get("/dashboard",include_in_schema=False)
+def dashboard_page():
+    return dashboard()
+
+@app.get("/health")
 def health():
     return health_state.snapshot()
 
@@ -95,28 +109,28 @@ def predict(request:PredictionRequest,response:Response,request_id:str|None=Head
             artifact_sha256=request.metadata.get("artifact_sha256"),
         )
         try: traces.append(trace)
-        except Exception: pass
+        except OSError: log.warning("could not write telemetry",exc_info=True)
         alert=threshold_alert("latency",latency,2000.0,"inference latency exceeded 2000 ms")
         if alert:
             try: alerts.emit(alert)
-            except Exception: pass
+            except OSError: log.warning("could not write telemetry",exc_info=True)
         return result
     except ValueError as e:
         metrics.prediction(True);health_state.request(True)
         response.headers["X-Request-ID"]=rid
         try:
             traces.append(InferenceTrace(rid,started,utc_now(),"error",(perf_counter()-started_clock)*1000,error_type=type(e).__name__))
-        except Exception: pass
+        except OSError: log.warning("could not write telemetry",exc_info=True)
         raise HTTPException(422,str(e)) from e
     except Exception as e:
         metrics.prediction(True);health_state.request(True)
         response.headers["X-Request-ID"]=rid
         try:
             traces.append(InferenceTrace(rid,started,utc_now(),"error",(perf_counter()-started_clock)*1000,error_type=type(e).__name__))
-        except Exception: pass
+        except OSError: log.warning("could not write telemetry",exc_info=True)
         raise HTTPException(500,"inference failure") from e
 
 @app.post("/v1/batch-predict",response_model=list[PredictionResponse],dependencies=[Depends(require_api_key)])
 def batch_predict(request:BatchPredictionRequest):
     metrics.batch()
-    return [predict(item,Response()) for item in request.requests]
+    return [predict(item,Response(),request_id=None) for item in request.requests]

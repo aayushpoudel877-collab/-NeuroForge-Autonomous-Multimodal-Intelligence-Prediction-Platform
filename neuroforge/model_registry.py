@@ -1,6 +1,8 @@
 from __future__ import annotations
-from dataclasses import dataclass,asdict
-from datetime import datetime,timezone
+
+from dataclasses import asdict, dataclass
+from datetime import UTC, datetime
+
 
 @dataclass(frozen=True)
 class ModelArtifact:
@@ -10,7 +12,7 @@ class ModelArtifact:
     metric:float|None=None
     created_at:str=""
     def __post_init__(self):
-        if not self.created_at: object.__setattr__(self,"created_at",datetime.now(timezone.utc).isoformat())
+        if not self.created_at: object.__setattr__(self,"created_at",datetime.now(UTC).isoformat())
 
 class InMemoryModelRegistry:
     def __init__(self): self._items={}

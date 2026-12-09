@@ -1,11 +1,15 @@
 from __future__ import annotations
+
 import json
 from pathlib import Path
+
 import numpy as np
 import torch
-from .metrics import binary_metrics
+
 from ..calibration import TemperatureScaler
 from .calibration_fit import fit_temperature
+from .metrics import binary_metrics
+
 
 @torch.no_grad()
 def collect_predictions(model,batches,device="cpu",ablation=None):
@@ -25,7 +29,7 @@ def collect_predictions(model,batches,device="cpu",ablation=None):
 
 def evaluate_model(model,batches,device="cpu",ablation=None):
     z,y=collect_predictions(model,batches,device,ablation)
-    return {"samples":int(len(y)),**binary_metrics(z,y)}
+    return {"samples":len(y),**binary_metrics(z,y)}
 
 def evaluate_calibrated(model,batches,device="cpu",temperature=None,calibration_batches=None):
     z,y=collect_predictions(model,batches,device)
@@ -36,7 +40,7 @@ def evaluate_calibrated(model,batches,device="cpu",temperature=None,calibration_
     scaler=TemperatureScaler(temperature) if temperature is not None else fit_temperature(calibration_z,calibration_y)
     probabilities=scaler.transform_logits(z)
     calibrated_logits=np.log(np.clip(probabilities,1e-6,1-1e-6)/(1-np.clip(probabilities,1e-6,1-1e-6)))
-    return {"samples":int(len(y)),"temperature":float(scaler.temperature),**binary_metrics(calibrated_logits,y)}
+    return {"samples":len(y),"temperature":float(scaler.temperature),**binary_metrics(calibrated_logits,y)}
 
 def save_evaluation(report,path):
     p=Path(path); p.parent.mkdir(parents=True,exist_ok=True); p.write_text(json.dumps(report,indent=2))

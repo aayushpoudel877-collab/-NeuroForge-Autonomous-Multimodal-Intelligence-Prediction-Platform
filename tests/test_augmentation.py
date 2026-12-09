@@ -1,5 +1,7 @@
 import numpy as np
-from neuroforge.data.augment import add_gaussian_noise,random_mask
+
+from neuroforge.data.augment import add_gaussian_noise, random_mask
+
 
 def test_noise_preserves_shape():
     x=np.ones((4,8))

@@ -1,4 +1,5 @@
 from fastapi.testclient import TestClient
+
 from neuroforge.api import app
 
 client=TestClient(app)
@@ -33,3 +34,8 @@ def test_models_endpoint():
     response=client.get("/v1/models")
     assert response.status_code==200
     assert isinstance(response.json(),list)
+
+
+def test_root_opens_dashboard_with_prediction_form():
+    page=client.get("/")
+    assert page.status_code==200 and 'id="predict"' in page.text

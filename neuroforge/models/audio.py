@@ -1,4 +1,9 @@
-import io,wave,numpy as np
+import io
+import wave
+
+import numpy as np
+
+
 class AudioEncoder:
     def predict(self,audio_bytes):
         with wave.open(io.BytesIO(audio_bytes),"rb") as w:

@@ -1,7 +1,9 @@
 from __future__ import annotations
-from dataclasses import dataclass,field
-from collections import deque
+
 import math
+from collections import deque
+from dataclasses import dataclass, field
+
 
 @dataclass
 class PredictionMonitor:

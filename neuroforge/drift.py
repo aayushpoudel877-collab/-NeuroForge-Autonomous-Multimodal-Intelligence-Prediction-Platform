@@ -1,5 +1,7 @@
 from __future__ import annotations
+
 import numpy as np
+
 
 class DriftDetector:
     def __init__(self,threshold:float=0.15): self.threshold=threshold

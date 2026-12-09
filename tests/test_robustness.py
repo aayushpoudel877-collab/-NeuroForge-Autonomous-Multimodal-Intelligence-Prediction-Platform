@@ -1,8 +1,10 @@
 import numpy as np
 import pytest
+
 torch=pytest.importorskip("torch")
+from neuroforge.deep_learning.robustness import random_mask_batches, robustness_report
 from neuroforge.deep_learning.unified_model import NeuroForgeMultimodalModel
-from neuroforge.deep_learning.robustness import random_mask_batches,robustness_report
+
 
 def _batch():
     return [{"text":np.zeros((2,128),dtype=np.int64),"image":np.zeros((2,3,64,64),dtype=np.float32),

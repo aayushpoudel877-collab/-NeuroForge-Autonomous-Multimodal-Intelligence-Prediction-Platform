@@ -1,9 +1,13 @@
 from __future__ import annotations
+
 from dataclasses import dataclass
 from pathlib import Path
+
 import numpy as np
-from .manifest import DatasetManifest,SampleRecord
-from .preprocessors import tokenize_text,prepare_image,prepare_audio,prepare_series
+
+from .manifest import DatasetManifest, SampleRecord
+from .preprocessors import prepare_audio, prepare_image, prepare_series, tokenize_text
+
 
 @dataclass
 class PreparedSample:

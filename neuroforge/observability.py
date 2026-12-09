@@ -1,8 +1,11 @@
 from __future__ import annotations
-from dataclasses import dataclass,asdict,field
-from datetime import datetime,timezone
+
+import json
+import uuid
+from dataclasses import asdict, dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path
-import json,uuid
+
 
 @dataclass
 class InferenceTrace:
@@ -37,4 +40,4 @@ def new_request_id():
     return uuid.uuid4().hex
 
 def utc_now():
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()

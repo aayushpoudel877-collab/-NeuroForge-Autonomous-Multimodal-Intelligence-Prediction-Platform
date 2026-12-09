@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, asdict
-from datetime import datetime, timezone
 import json
+from dataclasses import asdict, dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 
 from .model_lifecycle import ArtifactStore, PromotionGate
@@ -59,7 +59,7 @@ class ModelGovernance:
             metric=self.gate.metric,
             value=float(gate["value"]),
             minimum=float(gate["minimum"]),
-            created_at=datetime.now(timezone.utc).isoformat(),
+            created_at=datetime.now(UTC).isoformat(),
         )
         self._record(decision)
         return decision

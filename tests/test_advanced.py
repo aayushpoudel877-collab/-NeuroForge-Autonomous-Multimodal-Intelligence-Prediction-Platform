@@ -1,6 +1,12 @@
 import pytest
+
 pytest.importorskip("torch")
-from neuroforge.deep_learning.pretrained import HuggingFaceTextEncoder,TorchvisionVisionEncoder,Wav2Vec2AudioEncoder
+from neuroforge.deep_learning.pretrained import (
+    HuggingFaceTextEncoder,
+    TorchvisionVisionEncoder,
+    Wav2Vec2AudioEncoder,
+)
+
 
 def test_advanced_backbone_adapters_are_importable():
     assert HuggingFaceTextEncoder.__name__

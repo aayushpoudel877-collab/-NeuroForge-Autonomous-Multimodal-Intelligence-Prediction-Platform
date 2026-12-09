@@ -1,7 +1,10 @@
 from __future__ import annotations
+
 from dataclasses import dataclass
 from itertools import product
+
 from .runs import RunConfig
+
 
 @dataclass(frozen=True)
 class SearchSpace:

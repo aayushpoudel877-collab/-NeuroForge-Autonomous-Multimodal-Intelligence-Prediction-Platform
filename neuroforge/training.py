@@ -1,7 +1,9 @@
 import numpy as np
 from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, f1_score, roc_auc_score
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import accuracy_score,f1_score,roc_auc_score
+
+
 def make_dataset(n=512,seed=42):
     rng=np.random.default_rng(seed);X=rng.normal(size=(n,32));y=(X[:,:4].mean(1)>0).astype(int);return X,y
 def train_demo(seed=42):

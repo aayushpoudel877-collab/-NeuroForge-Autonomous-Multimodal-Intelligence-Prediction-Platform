@@ -1,7 +1,9 @@
 import numpy as np
-from neuroforge.data.manifest import DatasetManifest,SampleRecord
-from neuroforge.data.quality import profile_manifest,validate_manifest
+
+from neuroforge.data.manifest import DatasetManifest, SampleRecord
+from neuroforge.data.quality import profile_manifest, validate_manifest
 from neuroforge.data.seeding import seed_everything
+
 
 def make_manifest():
     return DatasetManifest([SampleRecord(str(i),i%2,text="sample") for i in range(10)])
@@ -22,8 +24,8 @@ def test_seed_helper():
 
 
 def test_multimodal_batch_collation():
-    from neuroforge.deep_learning.dataset import MultimodalDataset
     from neuroforge.data.batch import collate_records
+    from neuroforge.deep_learning.dataset import MultimodalDataset
     records=[SampleRecord(str(i),i%2,text="sample") for i in range(2)]
     loader=lambda path: np.ones((2,2),dtype=np.float32)
     dataset=MultimodalDataset(records,array_loader=loader)

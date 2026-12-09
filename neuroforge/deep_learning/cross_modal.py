@@ -1,6 +1,8 @@
 from __future__ import annotations
+
 import torch
 from torch import nn
+
 
 class CrossModalAttention(nn.Module):
     def __init__(self,embedding_dim=128,heads=4):

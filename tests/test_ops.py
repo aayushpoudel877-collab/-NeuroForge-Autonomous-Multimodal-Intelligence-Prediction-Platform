@@ -1,5 +1,6 @@
+from neuroforge.model_registry import InMemoryModelRegistry, ModelArtifact
 from neuroforge.monitoring import PredictionMonitor
-from neuroforge.model_registry import InMemoryModelRegistry,ModelArtifact
+
 
 def test_monitor_snapshot():
     m=PredictionMonitor();m.record(.8,10);m.record(.2,20)

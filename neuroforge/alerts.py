@@ -1,8 +1,10 @@
 from __future__ import annotations
-from dataclasses import dataclass,asdict
-from datetime import datetime,timezone
-from pathlib import Path
+
 import json
+from dataclasses import asdict, dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+
 
 @dataclass
 class Alert:
@@ -27,4 +29,4 @@ class AlertStore:
 
 def threshold_alert(alert_type,value,threshold,message,severity="warning"):
     if value<threshold: return None
-    return Alert(alert_type,severity,message,float(value),float(threshold),datetime.now(timezone.utc).isoformat())
+    return Alert(alert_type,severity,message,float(value),float(threshold),datetime.now(UTC).isoformat())
